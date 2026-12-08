@@ -1,7 +1,7 @@
 <h1 align="center">Anthropic Codex Theme</h1>
 
 <p align="center"><strong>Make OpenAI Codex feel like Claude: warm ivory, soft copper, calm contrast.</strong></p>
-<p align="center">Copy one line, paste it into Codex, done. Nothing to install. Comes with Catppuccin, Nord, Tokyo Night, Gruvbox and One Dark too.</p>
+<p align="center">Copy one line, paste it into Codex, done. Nothing to install. Also includes Catppuccin, Nord, Tokyo Night, Gruvbox, One Dark and two CJK-aware serif variants.</p>
 
 <p align="center">
   <a href="https://minilv.github.io/Anthropic-codex-theme/">Homepage · one-click copy</a> ·
@@ -10,7 +10,7 @@
 
 <p align="center">
   <img alt="stars" src="https://img.shields.io/github/stars/miniLV/Anthropic-codex-theme?style=flat-square&color=CA7554">
-  <img alt="themes" src="https://img.shields.io/badge/themes-12-CA7554?style=flat-square">
+  <img alt="themes" src="https://img.shields.io/badge/themes-14-CA7554?style=flat-square">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-739245?style=flat-square">
 </p>
 
@@ -42,6 +42,7 @@
 | Theme | Light | Dark |
 |---|---|---|
 | Anthropic | `share/claude-desktop-light.txt` | `share/claude-desktop-dark.txt` |
+| Claude Desktop Serif | `share/claude-desktop-serif-light.txt` | `share/claude-desktop-serif-dark.txt` |
 | Catppuccin | `share/catppuccin-latte.txt` | `share/catppuccin-mocha.txt` |
 | Nord | `share/nord-light.txt` | `share/nord-dark.txt` |
 | Tokyo Night | `share/tokyo-night-light.txt` | `share/tokyo-night-dark.txt` |
@@ -62,6 +63,25 @@ codex-theme-v1:{"codeThemeId":"codex","variant":"dark","theme":{"accent":"#CA755
 
 See the `share/` directory for every other theme's one-line import string.
 
+### Claude Desktop Serif
+
+This pair keeps the Anthropic Light / Dark colors and sets both
+`fonts.ui` and `fonts.content` to:
+
+```text
+"Charter", "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif
+```
+
+Font selection is character-based. Latin text uses `Charter`, falls back
+to `Iowan Old Style`, and CJK text uses `Songti SC`. On systems without
+macOS fonts, install `Noto Serif CJK SC` or Source Han Serif. The final
+`serif` entry provides a generic fallback. Code stays in `JetBrains Mono`
+so source remains easy to scan.
+
+Use this variant when you want a calmer serif treatment for both English
+and Chinese prose. macOS ships with Charter, Iowan Old Style and Songti
+SC. Other platforms may need the fallback fonts installed.
+
 ## Fonts (optional)
 
 The theme works out of the box with system fonts. For the closest Anthropic feel, install:
@@ -70,6 +90,7 @@ The theme works out of the box with system fonts. For the closest Anthropic feel
 |---|---|
 | **DM Sans** | [Google Fonts](https://fonts.google.com/specimen/DM+Sans) |
 | **JetBrains Mono** | [JetBrains](https://www.jetbrains.com/lp/mono/) |
+| **Noto Serif CJK SC** | [Noto CJK](https://github.com/notofonts/noto-cjk) |
 
 <details>
 <summary>Install commands</summary>
@@ -96,6 +117,8 @@ fc-cache -fv
 |---|---|---|---|---|
 | Anthropic Light | `#F8F6F1` warm ivory | `#38342E` warm dark | `#CA7554` muted copper | 25 |
 | Anthropic Dark | `#1E1D1B` carbon | `#E8E4DC` warm ivory | `#CA7554` muted copper | 55 |
+| Claude Desktop Serif Light | `#F8F6F1` warm ivory | `#38342E` warm dark | `#CA7554` muted copper | 25 |
+| Claude Desktop Serif Dark | `#1E1D1B` carbon | `#E8E4DC` warm ivory | `#CA7554` muted copper | 55 |
 | Catppuccin Latte | `#EFF1F5` | `#4C4F69` | `#FE640B` orange | 20 |
 | Catppuccin Mocha | `#1E1E2E` | `#CDD6F4` | `#FAB387` peach | 45 |
 | Nord Light | `#ECEFF4` | `#2E3440` | `#5E81AC` blue | 18 |
@@ -114,6 +137,8 @@ fc-cache -fv
 share/
   claude-desktop-light.txt      Import string (light)
   claude-desktop-dark.txt       Import string (dark)
+  claude-desktop-serif-light.txt  CJK-aware serif import string (light)
+  claude-desktop-serif-dark.txt   CJK-aware serif import string (dark)
   catppuccin-latte.txt          Catppuccin Latte
   catppuccin-mocha.txt          Catppuccin Mocha
   nord-light.txt                Nord Light

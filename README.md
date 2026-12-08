@@ -1,7 +1,7 @@
 <h1 align="center">Anthropic Codex Theme</h1>
 
 <p align="center"><strong>让 OpenAI Codex 换上 Claude 的样子：象牙白底色，柔和铜色点缀，对比不刺眼。</strong></p>
-<p align="center">复制一行，粘进 Codex，就好了。什么都不用装。顺带还有 Catppuccin、Nord、Tokyo Night、Gruvbox、One Dark。</p>
+<p align="center">复制一行，粘进 Codex，就好了。什么都不用装。另含 Catppuccin、Nord、Tokyo Night、Gruvbox、One Dark，以及两套中英文衬线变体。</p>
 
 <p align="center">
   <a href="https://minilv.github.io/Anthropic-codex-theme/zh/">主页 · 一键复制</a> ·
@@ -10,7 +10,7 @@
 
 <p align="center">
   <img alt="stars" src="https://img.shields.io/github/stars/miniLV/Anthropic-codex-theme?style=flat-square&color=CA7554">
-  <img alt="themes" src="https://img.shields.io/badge/themes-12-CA7554?style=flat-square">
+  <img alt="themes" src="https://img.shields.io/badge/themes-14-CA7554?style=flat-square">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-739245?style=flat-square">
 </p>
 
@@ -42,6 +42,7 @@
 | 主题 | Light | Dark |
 |---|---|---|
 | Anthropic | `share/claude-desktop-light.txt` | `share/claude-desktop-dark.txt` |
+| Claude Desktop Serif | `share/claude-desktop-serif-light.txt` | `share/claude-desktop-serif-dark.txt` |
 | Catppuccin | `share/catppuccin-latte.txt` | `share/catppuccin-mocha.txt` |
 | Nord | `share/nord-light.txt` | `share/nord-dark.txt` |
 | Tokyo Night | `share/tokyo-night-light.txt` | `share/tokyo-night-dark.txt` |
@@ -62,6 +63,24 @@ codex-theme-v1:{"codeThemeId":"codex","variant":"dark","theme":{"accent":"#CA755
 
 其余主题的 share string 见 `share/` 目录，每个主题一行即可导入。
 
+### Claude Desktop Serif
+
+这一对变体沿用 Anthropic Light / Dark 的暖色配色，并把 `fonts.ui` 与
+`fonts.content` 都设置为：
+
+```text
+"Charter", "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif
+```
+
+浏览器会按字符选择可用字体。拉丁字符优先使用 `Charter`，缺失时使用
+`Iowan Old Style`，中文字符再落到 `Songti SC`。非 macOS 环境可安装
+`Noto Serif CJK SC` 或 Source Han Serif，末尾的 `serif` 负责最终回退。
+代码仍使用 `JetBrains Mono`，避免衬线字体影响代码阅读。
+
+这组字体栈适合希望在 Codex 中同时改善英文和中文显示的长文本场景。
+macOS 自带 Charter、Iowan Old Style 与 Songti SC，其他系统可能需要补装
+相应的衬线字体。
+
 ## 字体（可选）
 
 主题开箱即用，不装字体也能正常显示。如果想更接近 Anthropic 的感觉，可以安装：
@@ -70,6 +89,7 @@ codex-theme-v1:{"codeThemeId":"codex","variant":"dark","theme":{"accent":"#CA755
 |---|---|
 | **DM Sans** | [Google Fonts](https://fonts.google.com/specimen/DM+Sans) |
 | **JetBrains Mono** | [JetBrains](https://www.jetbrains.com/lp/mono/) |
+| **Noto Serif CJK SC** | [Noto CJK](https://github.com/notofonts/noto-cjk) |
 
 <details>
 <summary>安装方式</summary>
@@ -96,6 +116,8 @@ fc-cache -fv
 |---|---|---|---|---|
 | Anthropic Light | `#F8F6F1` 暖白 | `#38342E` 暖黑 | `#CA7554` 铜色 | 25 |
 | Anthropic Dark | `#1E1D1B` 碳黑 | `#E8E4DC` 暖白 | `#CA7554` 铜色 | 55 |
+| Claude Desktop Serif Light | `#F8F6F1` 暖白 | `#38342E` 暖黑 | `#CA7554` 铜色 | 25 |
+| Claude Desktop Serif Dark | `#1E1D1B` 碳黑 | `#E8E4DC` 暖白 | `#CA7554` 铜色 | 55 |
 | Catppuccin Latte | `#EFF1F5` | `#4C4F69` | `#FE640B` 橙 | 20 |
 | Catppuccin Mocha | `#1E1E2E` | `#CDD6F4` | `#FAB387` 桃 | 45 |
 | Nord Light | `#ECEFF4` | `#2E3440` | `#5E81AC` 蓝 | 18 |
@@ -114,6 +136,8 @@ fc-cache -fv
 share/
   claude-desktop-light.txt      导入字符串 (light)
   claude-desktop-dark.txt       导入字符串 (dark)
+  claude-desktop-serif-light.txt  中英文衬线导入字符串 (light)
+  claude-desktop-serif-dark.txt   中英文衬线导入字符串 (dark)
   catppuccin-latte.txt          Catppuccin Latte
   catppuccin-mocha.txt          Catppuccin Mocha
   nord-light.txt                Nord Light
