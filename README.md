@@ -81,6 +81,22 @@ codex-theme-v1:{"codeThemeId":"codex","variant":"dark","theme":{"accent":"#CA755
 macOS 自带 Charter、Iowan Old Style 与 Songti SC，其他系统可能需要补装
 相应的衬线字体。
 
+### 推荐字号
+
+`Songti SC` 在 14px 下笔画偏细。导入这套主题后，建议在
+`~/.codex/config.toml` 里把基准字号调大一级：
+
+```toml
+[desktop]
+sansFontSize = 15
+codeFontSize = 13
+```
+
+Codex 默认是 14 / 12；15 / 13 能让中文横画更清楚，同时保持界面紧凑。
+也可以在 Settings → Appearance 中直接调整。字号属于 Codex 应用设置，
+不在主题导入字符串里。完整示例见
+`settings/codex-desktop.example.toml`。
+
 ## 字体（可选）
 
 主题开箱即用，不装字体也能正常显示。如果想更接近 Anthropic 的感觉，可以安装：

@@ -82,6 +82,22 @@ Use this variant when you want a calmer serif treatment for both English
 and Chinese prose. macOS ships with Charter, Iowan Old Style and Songti
 SC. Other platforms may need the fallback fonts installed.
 
+### Recommended sizes
+
+`Songti SC` looks thin at 14px. After importing this variant, bump the
+base sizes in `~/.codex/config.toml`:
+
+```toml
+[desktop]
+sansFontSize = 15
+codeFontSize = 13
+```
+
+Codex defaults are 14 / 12; 15 / 13 gives CJK strokes enough pixels while
+keeping the layout compact. The same controls are in Settings → Appearance.
+These sizes are app settings and are not part of the theme import string.
+See `settings/codex-desktop.example.toml` for a copyable example.
+
 ## Fonts (optional)
 
 The theme works out of the box with system fonts. For the closest Anthropic feel, install:

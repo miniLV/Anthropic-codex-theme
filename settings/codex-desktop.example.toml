@@ -1,0 +1,11 @@
+# Codex Desktop reading settings for the Claude Desktop Serif themes.
+#
+# The theme import string already sets the serif font stack. These values
+# only give CJK text more room; copy them into ~/.codex/config.toml or set
+# them in Settings -> Appearance.
+#
+# Codex defaults: sansFontSize = 14, codeFontSize = 12.
+
+[desktop]
+sansFontSize = 15
+codeFontSize = 13
