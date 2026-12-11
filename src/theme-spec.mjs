@@ -1,8 +1,17 @@
+const serifCjkStack =
+  '"Charter", "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif';
+
 const fonts = {
   open: {
     ui: '"DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     code: '"JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace',
     prose: '"DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  },
+  serifCjk: {
+    ui: serifCjkStack,
+    code: '"JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace',
+    content: serifCjkStack,
+    prose: serifCjkStack
   }
 };
 
@@ -425,6 +434,20 @@ const palettes = {
     white: "#FFFFFF",
     terminalWhite: "#FAFAFA"
   }
+};
+
+palettes.claudeDesktopSerifLight = {
+  ...palettes.claudeDesktopLight,
+  slug: "claude-desktop-serif-light",
+  name: "Claude Desktop Serif Light",
+  fonts: fonts.serifCjk
+};
+
+palettes.claudeDesktopSerifDark = {
+  ...palettes.claudeDesktopDark,
+  slug: "claude-desktop-serif-dark",
+  name: "Claude Desktop Serif Dark",
+  fonts: fonts.serifCjk
 };
 
 function alpha(hex, opacity) {
@@ -887,6 +910,9 @@ function buildShareTheme(palette) {
         contrast: palette.shareContrast,
         fonts: {
           code: palette.fonts.code,
+          ...(palette.fonts.content == null
+            ? {}
+            : { content: palette.fonts.content }),
           ui: palette.fonts.ui,
         },
         ink: palette.fg,
